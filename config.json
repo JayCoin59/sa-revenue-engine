@@ -1,0 +1,54 @@
+{
+  "llm": {
+    "order": ["groq", "gemini", "huggingface"],
+    "default_order": ["groq", "gemini", "huggingface"],
+    "models": {
+      "groq": "llama-3.3-70b-versatile",
+      "gemini": "gemini-2.5-flash",
+      "huggingface": "mistralai/Mistral-7B-Instruct-v0.3"
+    }
+  },
+  "rate_limits": {
+    "groq": {"min_interval_sec": 2},
+    "gemini": {"min_interval_sec": 6},
+    "huggingface": {"min_interval_sec": 4}
+  },
+  "trends": {
+    "geos": ["ZA", "US"],
+    "fallback_topics": ["how to save money", "best budget smartphones", "AI tools for business"]
+  },
+  "publishing": {"telegram_enabled": true, "hashnode_enabled": true},
+  "hooks": [
+    {"id": "question", "weight": 1.0, "instruction": "Open with a provocative question the reader is already asking."},
+    {"id": "stat_free", "weight": 1.0, "instruction": "Open with a relatable cost-of-living pain point (no invented numbers)."},
+    {"id": "mistake", "weight": 1.0, "instruction": "Open with a common mistake people make and how to avoid it."},
+    {"id": "howto", "weight": 1.0, "instruction": "Open with a quick, concrete how-to promise."},
+    {"id": "compare", "weight": 1.0, "instruction": "Open by comparing two options and hinting at the better pick."}
+  ],
+  "niches": {
+    "finance": {"weight": 1.0},
+    "insurance": {"weight": 1.0},
+    "mobile": {"weight": 1.0},
+    "ai_saas": {"weight": 1.0}
+  },
+  "optimizer": {
+    "min_total_posts": 20,
+    "min_arm_posts": 5,
+    "prior_posts": 2,
+    "learning_rate": 0.3,
+    "min_weight": 0.2,
+    "max_weight": 3.0,
+    "hours_between_mutations": 24,
+    "alert_change_threshold": 0.25,
+    "heal_min_failures": 5,
+    "heal_fail_rate": 0.5,
+    "demote_restore_hours": 72
+  },
+  "economics": {
+    "assumed_conversion": 0.025,
+    "daily_target_zar": 1000,
+    "milestones_zar": [500, 1000, 5000, 10000, 30000]
+  },
+  "healing": {"demoted_at": null},
+  "history": []
+}

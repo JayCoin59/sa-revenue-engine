@@ -1,0 +1,64 @@
+name: revenue-engine
+
+on:
+  schedule:
+    # GitHub cron is UTC. SAST = UTC+2 -> 06:00, 10:00, 14:00, 18:00 SAST
+    - cron: "0 4,8,12,16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: engine
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Africa/Johannesburg
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      HF_API_KEY: ${{ secrets.HF_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+      HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
+      SHORTENER: ${{ secrets.SHORTENER }}
+      DUB_API_KEY: ${{ secrets.DUB_API_KEY }}
+      BITLY_TOKEN: ${{ secrets.BITLY_TOKEN }}
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      ALERT_TO: ${{ secrets.ALERT_TO }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Publish
+        run: python main.py
+
+      - name: Optimize and self-heal
+        if: always()
+        run: python optimizer.py
+
+      - name: Commit state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in state.json config.json metrics.db execution.log; do [ -f "$f" ] && git add "$f"; done
+          if git diff --cached --quiet; then
+            echo "No state changes"
+          else
+            git commit -m "state: $(date -u +%FT%TZ)"
+            git pull --rebase
+            git push
+          fi

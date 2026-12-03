@@ -1,0 +1,62 @@
+[
+  {
+    "id": "za_personal_loan",
+    "niche": "finance",
+    "region": "ZA",
+    "name": "Personal loan comparison (OfferForge)",
+    "url": "REPLACE_WITH_YOUR_OFFERFORGE_AFFILIATE_LINK",
+    "pitch": "Compare personal loan quotes from registered South African lenders in minutes.",
+    "keywords": ["loan", "credit", "debt", "interest rate", "repo", "budget"],
+    "evergreen_topics": ["how to compare personal loan offers in South Africa", "what to check before taking a loan"],
+    "commission_zar_est": 250,
+    "active": false
+  },
+  {
+    "id": "za_funeral_cover",
+    "niche": "insurance",
+    "region": "ZA",
+    "name": "Funeral cover quote (OfferForge)",
+    "url": "REPLACE_WITH_YOUR_OFFERFORGE_AFFILIATE_LINK",
+    "pitch": "Get an online funeral cover quote for your family.",
+    "keywords": ["insurance", "funeral", "cover", "policy", "premium"],
+    "evergreen_topics": ["how much funeral cover does a family need", "funeral cover waiting periods explained"],
+    "commission_zar_est": 200,
+    "active": false
+  },
+  {
+    "id": "za_mobile_deal",
+    "niche": "mobile",
+    "region": "ZA",
+    "name": "Mobile contract / data deal (OfferForge)",
+    "url": "REPLACE_WITH_YOUR_OFFERFORGE_AFFILIATE_LINK",
+    "pitch": "Find a phone or data deal that fits your monthly budget.",
+    "keywords": ["iphone", "samsung", "smartphone", "data", "vodacom", "mtn", "fibre", "5g"],
+    "evergreen_topics": ["how to pick the cheapest data deal in South Africa", "contract vs prepaid: which is cheaper"],
+    "commission_zar_est": 150,
+    "active": false
+  },
+  {
+    "id": "global_ai_writer",
+    "niche": "ai_saas",
+    "region": "GLOBAL",
+    "name": "AI writing / productivity SaaS (recurring)",
+    "url": "REPLACE_WITH_YOUR_SAAS_AFFILIATE_LINK",
+    "pitch": "An AI tool that speeds up writing and content work, with a free trial.",
+    "keywords": ["ai", "chatgpt", "openai", "automation", "productivity", "gemini"],
+    "evergreen_topics": ["best AI writing tools for small businesses", "how freelancers use AI to save hours"],
+    "commission_zar_est": 250,
+    "active": false
+  },
+  {
+    "id": "global_email_marketing",
+    "niche": "ai_saas",
+    "region": "GLOBAL",
+    "name": "Email marketing platform (recurring)",
+    "url": "REPLACE_WITH_YOUR_SAAS_AFFILIATE_LINK",
+    "pitch": "Build and automate an email list with a generous free plan.",
+    "keywords": ["email", "newsletter", "marketing", "creator", "side hustle"],
+    "evergreen_topics": ["how to start a newsletter from South Africa", "email marketing tools compared"],
+    "commission_zar_est": 300,
+    "active": false
+  }
+]
